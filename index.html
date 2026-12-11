@@ -266,7 +266,7 @@ a[href="#top"]:hover>.ar{transform:translateY(-3px)}
 .wi-row .wi-sector,.wi-row .wi-year{font-size:14px;color:var(--snow-mute)}
 .wi-row .wi-year{text-align:right}
 .wi-list{list-style:none;margin:0;padding:0}
-.w-index .wi-row,.w-index .wi-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) 60px;gap:20px;cursor:default}
+.w-index .wi-row,.w-index .wi-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) 60px;gap:20px;cursor:pointer}
 .w-index .wi-top .s-label:last-child{grid-column:2}
 @media (max-width:720px){.w-index .wi-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}.w-index .wi-top{grid-template-columns:1fr}.w-index .wi-top .s-label:last-child{display:none}}
 
@@ -571,14 +571,14 @@ a[href="#top"]:hover>.ar{transform:translateY(-3px)}
     </div>
     <div class="wi-top"><span class="s-label">Client</span><span class="s-label">What we do</span></div>
     <ul class="wi-list">
-      <li class="wi-row"><span class="wi-client">Modon Express</span><span class="wi-title">Social media production</span><span class="wi-year tnum">2026</span></li>
-      <li class="wi-row"><span class="wi-client">Bab Alagha</span><span class="wi-title">Full marketing</span><span class="wi-year tnum">2026</span></li>
-      <li class="wi-row"><span class="wi-client">Vantom</span><span class="wi-title">Editorial production and social media</span><span class="wi-year tnum">2026</span></li>
-      <li class="wi-row"><span class="wi-client">Spinneys</span><span class="wi-title">Social media, copywriting and marketing</span><span class="wi-year tnum">2026</span></li>
-      <li class="wi-row"><span class="wi-client">Éclat</span><span class="wi-title">Partner</span><span class="wi-year tnum">2026</span></li>
-      <li class="wi-row"><span class="wi-client">Vivian Skincare</span><span class="wi-title">Partner, UGC campaign with 400 creator videos</span><span class="wi-year tnum">2026</span></li>
-      <li class="wi-row"><span class="wi-client">Baghdad Boulevard</span><span class="wi-title">Event management</span><span class="wi-year tnum">2026</span></li>
-      <li class="wi-row"><span class="wi-client">VANILLY<sup class="reg">®</sup></span><span class="wi-title">Customer experience design</span><span class="wi-year tnum">2026</span></li>
+      <li class="wi-row" data-i="0" role="button" tabindex="0"><span class="wi-client">Modon Express</span><span class="wi-title">Social media production</span><span class="wi-year tnum">2026</span></li>
+      <li class="wi-row" data-i="1" role="button" tabindex="0"><span class="wi-client">Bab Alagha</span><span class="wi-title">Full marketing</span><span class="wi-year tnum">2026</span></li>
+      <li class="wi-row" data-i="2" role="button" tabindex="0"><span class="wi-client">Vantom</span><span class="wi-title">Editorial production and social media</span><span class="wi-year tnum">2026</span></li>
+      <li class="wi-row" data-i="3" role="button" tabindex="0"><span class="wi-client">Spinneys</span><span class="wi-title">Social media, copywriting and marketing</span><span class="wi-year tnum">2026</span></li>
+      <li class="wi-row" data-i="4" role="button" tabindex="0"><span class="wi-client">Éclat</span><span class="wi-title">Partner</span><span class="wi-year tnum">2026</span></li>
+      <li class="wi-row" data-i="5" role="button" tabindex="0"><span class="wi-client">Vivian Skincare</span><span class="wi-title">Partner, UGC campaign with 400 creator videos</span><span class="wi-year tnum">2026</span></li>
+      <li class="wi-row" data-i="6" role="button" tabindex="0"><span class="wi-client">Baghdad Boulevard</span><span class="wi-title">Event management</span><span class="wi-year tnum">2026</span></li>
+      <li class="wi-row" data-i="7" role="button" tabindex="0"><span class="wi-client">VANILLY<sup class="reg">®</sup></span><span class="wi-title">Customer experience design</span><span class="wi-year tnum">2026</span></li>
     </ul>
   </div>
 </section>
@@ -688,7 +688,7 @@ a[href="#top"]:hover>.ar{transform:translateY(-3px)}
       <dl class="case-meta" id="caseMeta" style="--d:2"></dl>
       <div class="case-cols" style="--d:3">
         <div><span class="s-label">The brief</span><p id="caseBrief"></p></div>
-        <div><span class="s-label">What we did</span><p id="caseDid"></p></div>
+        <div><span class="s-label">What we do</span><p id="caseDid"></p></div>
       </div>
       <div class="case-facts" id="caseFacts" style="--d:4"></div>
       <div class="case-tags" id="caseTags" style="--d:5"></div>
@@ -715,31 +715,46 @@ a[href="#top"]:hover>.ar{transform:translateY(-3px)}
 
   /* ---------------- Data ---------------- */
   const PROJECTS = [
-    { slug: 'vanilly', client: 'VANILLY®', logo: 'logos/vanilly.webp', lh: '13cqi', title: 'The ritual, redesigned.', sector: 'Food & beverage', year: '2026', location: 'Baghdad · Basra', tone: 'c-light', lx: '30%', ly: '20%',
+    { slug: 'modon', client: 'Modon Express', logo: 'logos/modon-express.webp', lh: '5.2cqi', title: 'Social media production.', sector: 'Delivery', year: '2026', location: '', tone: 'c-dark', lx: '50%', ly: '30%',
+      services: ['Social media', 'Content production'],
+      brief: '',
+      did: 'We plan, shoot and publish Modon Express\'s social media content.',
+      facts: [] },
+    { slug: 'bab-alagha', client: 'Bab Alagha', logo: 'logos/bab-alagha.webp', lh: '15cqi', title: 'Full marketing.', sector: 'Bakery', year: '2026', location: '', tone: 'c-light', lx: '50%', ly: '30%',
+      services: ['Strategy', 'Content', 'Social media', 'Website'],
+      brief: '',
+      did: 'We run Bab Alagha\'s marketing end to end, from strategy and content to its new website.',
+      facts: [] },
+    { slug: 'vantom', client: 'Vantom', logo: 'logos/vantom.webp', lh: '5cqi', title: 'Editorial production and social media.', sector: '', year: '2026', location: '', tone: 'c-dark', lx: '50%', ly: '30%',
+      services: ['Editorial production', 'Social media'],
+      brief: '',
+      did: 'We produce Vantom\'s editorial content and run its social media.',
+      facts: [] },
+    { slug: 'spinneys', client: 'Spinneys', logo: 'logos/spinneys.webp', lh: '11cqi', title: 'Social media, copywriting and marketing.', sector: 'Retail', year: '2026', location: '', tone: 'c-light', lx: '50%', ly: '30%',
+      services: ['Social media', 'Copywriting', 'Marketing'],
+      brief: '',
+      did: 'We handle Spinneys\' social media and write its marketing.',
+      facts: [] },
+    { slug: 'eclat', client: 'Éclat', logo: 'logos/eclat.webp', lh: '5cqi', title: 'A partnership.', sector: '', year: '2026', location: '', tone: 'c-dark', lx: '50%', ly: '30%',
+      services: ['Partnership'],
+      brief: '',
+      did: 'Éclat is a Metrik Studios partner.',
+      facts: [] },
+    { slug: 'vivian', client: 'Vivian Skincare', logo: 'logos/vivian-skincare.webp', lh: '9cqi', title: '400 creator videos.', sector: 'Skincare', year: '2026', location: '', tone: 'c-light', lx: '50%', ly: '30%',
+      services: ['Partnership', 'UGC campaign'],
+      brief: '',
+      did: 'As Vivian Skincare\'s partner, we ran a UGC campaign of 400 creator videos.',
+      facts: [] },
+    { slug: 'boulevard', client: 'Baghdad Boulevard', logo: '', lh: '', title: 'Event management.', sector: 'Events', year: '2026', location: '', tone: 'c-dark', lx: '50%', ly: '30%',
+      services: ['Event management'],
+      brief: '',
+      did: 'We manage events for Baghdad Boulevard.',
+      facts: [] },
+    { slug: 'vanilly', client: 'VANILLY®', logo: 'logos/vanilly.webp', lh: '13cqi', title: 'Customer experience design.', sector: 'Food & beverage', year: '2026', location: 'Baghdad · Basra', tone: 'c-light', lx: '30%', ly: '20%',
       services: ['CX strategy', 'Service blueprint', 'Journey maps', 'Personas', 'Drive-thru CX system', 'Touchpoint design'],
       brief: 'VANILLY® wanted the feel of its Baghdad flagship on Street 62 to carry into a new Basra branch, drive-thru included, without losing what regulars love.',
       did: 'We ran four in-store surveys and three mystery-shopping visits, studied the competition, then turned the findings into personas, journey maps, a service blueprint and a drive-thru system with bilingual Iraqi-dialect scripts.',
-      facts: [['766', 'survey respondents across four in-store studies'], ['8', 'customer personas built from the data'], ['71', 'touchpoints audited and redesigned'], ['2027', 'Basra drive-thru go-live, March']] },
-    { slug: 'modon', client: 'Modon Express', logo: 'logos/modon-express.webp', lh: '5.2cqi', title: 'Last mile, first impression.', sector: 'Delivery & logistics', year: '2026', location: 'Iraq', tone: 'c-dark', lx: '75%', ly: '25%',
-      services: ['Brand strategy', 'Positioning', 'Customer journey', 'Growth plan'],
-      brief: 'A delivery company needed a clear reason for customers and merchants to choose it over the apps they already use.',
-      did: 'We mapped the delivery journey end to end, found the moments where trust breaks, and built positioning, messaging and a launch plan around fixing them.',
-      facts: [] },
-    { slug: 'bab-alagha', client: 'Bab Alagha', logo: 'logos/bab-alagha.webp', lh: '15cqi', title: 'Heritage, baked fresh.', sector: 'Bakery', year: '2026', location: 'Baghdad', tone: 'c-light', lx: '30%', ly: '75%',
-      services: ['Brand strategy', 'Content plan', 'Website UX/UI'],
-      brief: 'A Baghdad bakery with decades of history wanted to reach a new generation without losing what made it a landmark.',
-      did: 'We built a strategy and content plan around its heritage, then designed two website directions, one vintage and classic, one modern and minimal.',
-      facts: [] },
-    { slug: 'amanpay', client: 'AmanPay', logo: 'logos/amanpay.webp', lh: '9cqi', title: 'Trust, in two languages.', sector: 'Fintech', year: '2026', location: 'Iraq', tone: 'c-dark', lx: '70%', ly: '80%',
-      services: ['Content strategy', 'Bilingual messaging', 'Campaigns'],
-      brief: 'A digital wallet needed to earn the trust of people new to paying by phone.',
-      did: 'We built a content strategy and bilingual Arabic and English messaging that explain the wallet simply and speak to everyday needs.',
-      facts: [] },
-    { slug: 'isnad', client: 'Isnad', logo: 'logos/isnad.webp', lh: '10cqi', title: 'Growth you can measure.', sector: 'Real estate', year: '2026', location: 'Iraq', tone: 'c-light', lx: '50%', ly: '15%',
-      services: ['Social media strategy', 'Performance reporting', 'Goal setting'],
-      brief: 'A real estate company wanted to know what its social media was actually delivering.',
-      did: 'We audited its channels, set clear goals and built a reporting system that tracks performance month by month.',
-      facts: [] }
+      facts: [['766', 'survey respondents across four in-store studies'], ['8', 'customer personas built from the data'], ['71', 'touchpoints audited and redesigned'], ['2027', 'Basra drive-thru go-live, March']] }
   ];
 
   const SERVICES = [
@@ -756,7 +771,7 @@ a[href="#top"]:hover>.ar{transform:translateY(-3px)}
 
 
 
-  const coverHTML = (p, extra = '') => `<div class="cover ${p.tone} ${extra}" style="--lx:${p.lx};--ly:${p.ly}"><div class="cv-name">${p.logo ? `<span><img class="cv-logo" src="${p.logo}" alt="${esc(p.client)}" style="height:${p.lh}"></span>` : `<span>${esc(p.client)}</span>`}</div><div class="cv-sub"><span>${esc(p.sector)} · ${esc(p.year)}</span></div></div>`;
+  const coverHTML = (p, extra = '') => `<div class="cover ${p.tone} ${extra}" style="--lx:${p.lx};--ly:${p.ly}"><div class="cv-name">${p.logo ? `<span><img class="cv-logo" src="${p.logo}" alt="${esc(p.client)}" style="height:${p.lh}"></span>` : `<span style="font-size:7.5cqi">${esc(p.client)}</span>`}</div><div class="cv-sub"><span>${esc(p.sector)} · ${esc(p.year)}</span></div></div>`;
 
   /* ---------------- Smooth scroll ---------------- */
   let lenis = null;
@@ -879,6 +894,12 @@ void main(){
   let vActive = 0;
   const placeBand = () => { const r = vRows[vActive]; vBand.style.transform = `translateY(${r.offsetTop}px)`; vBand.style.height = r.offsetHeight + 'px'; };
 
+  /* ---------------- Work table: click a client to open its page ---------------- */
+  $$('.wi-row').forEach(r => {
+    r.addEventListener('click', () => openCase(+r.dataset.i));
+    r.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCase(+r.dataset.i); } });
+  });
+
   /* ---------------- Services / brief builder ---------------- */
   const svList = $('#svList'), brText = $('#brText'), brName = $('#brName'), brGoals = $('#brGoals');
   const chosen = new Set(['strategy', 'branding']);
@@ -960,6 +981,7 @@ void main(){
   });
 
   /* ---------------- Case overlay ---------------- */
+  const N = PROJECTS.length;
   const caseEl = $('#case'), caseScroll = $('#caseScroll');
   let caseIndex = -1, closeTimer = null;
   function fillCase(i) {
@@ -969,9 +991,10 @@ void main(){
     $('#caseCover').innerHTML = coverHTML(p);
     $('#caseKicker').innerHTML = `<b>${esc(p.client)}</b><span>${esc(p.sector)}</span><span>${p.year}</span>`;
     $('#caseTitle').textContent = p.title;
-    $('#caseMeta').innerHTML = [['Client', p.client], ['Sector', p.sector], ['Location', p.location], ['Year', p.year]].map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+    $('#caseMeta').innerHTML = [['Client', p.client], ['Sector', p.sector], ['Location', p.location], ['Year', p.year]].filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
     $('#caseBrief').textContent = p.brief;
     $('#caseDid').textContent = p.did;
+    $('#caseBrief').parentElement.hidden = !p.brief;
     const facts = $('#caseFacts');
     facts.hidden = !p.facts.length;
     facts.style.setProperty('--c', Math.max(1, p.facts.length));
