@@ -128,7 +128,7 @@ a[href="#top"]:hover>.ar{transform:translateY(-3px)}
 .hero-top{position:absolute;left:0;right:0;bottom:calc(clamp(64px,8vh,84px) + 72px + clamp(28px,3vw,44px));z-index:2;display:flex;justify-content:flex-end}
 .hero-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.2) 38%,rgba(0,0,0,.2) 62%,rgba(0,0,0,.65) 100%)}
 .ht-col{display:grid;grid-template-columns:minmax(0,30ch);gap:clamp(28px,4vw,64px);align-items:start;text-shadow:0 1px 16px rgba(0,0,0,.6)}
-.ht-intro{max-width:26ch;font-size:clamp(17px,1.45vw,24px);letter-spacing:-.02em;line-height:1.45;color:rgba(255,255,255,.82)}
+.ht-intro{max-width:26ch;font-size:clamp(17px,1.45vw,24px);letter-spacing:-.02em;line-height:1.2;color:rgba(255,255,255,.82)}
 .ht-list{list-style:none;margin:0;padding:0;border-left:1px solid rgba(255,255,255,.18);padding-left:20px;font-size:14px;line-height:1.7;color:rgba(255,255,255,.62)}
 .ht-list li{transition:color .3s}.ht-list li:hover{color:#fff}
 .js .hero-top{opacity:0;transform:translateY(-10px);transition:opacity 1s var(--ease-out) .9s,transform 1s var(--ease-out) .9s}
@@ -187,7 +187,9 @@ a[href="#top"]:hover>.ar{transform:translateY(-3px)}
 .cl:hover{background:var(--light-2)}
 .cl:hover .cl-tag{opacity:1;transform:none}
 .cl.dim .cl-name{color:var(--ink-faint)}
-.cl-you{grid-column:span 2;background:var(--dark);color:var(--light)}
+.cl-more .cl-name{color:var(--ink-mute)}
+.cl-more:hover{background:var(--light)}
+.cl-you{background:var(--dark);color:var(--light)}
 .cl-logo{display:block;height:var(--h);max-width:62%;width:auto;object-fit:contain;opacity:.82;transition:opacity .35s,transform .6s var(--ease-out)}
 .cl:hover .cl-logo{opacity:1;transform:scale(1.04)}
 @media (max-width:720px){.cl-logo{height:calc(var(--h)*.72)}}
@@ -263,10 +265,13 @@ a[href="#top"]:hover>.ar{transform:translateY(-3px)}
 .wi-row .wi-title{font-size:16px;letter-spacing:-.01em}
 .wi-row .wi-sector,.wi-row .wi-year{font-size:14px;color:var(--snow-mute)}
 .wi-row .wi-year{text-align:right}
-.wi-list:hover .wi-row{color:var(--snow-faint)}
-.wi-list:hover .wi-row:hover{color:var(--light)}
-.wi-list:hover .wi-row:hover .wi-sector,.wi-list:hover .wi-row:hover .wi-year{color:var(--snow-mute)}
-.wi-row:hover .wi-client{transform:translateX(10px)}
+.wi-list{list-style:none;margin:0;padding:0}
+.w-index .wi-row,.w-index .wi-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) 60px;gap:20px;cursor:default}
+.w-index .wi-top .s-label:last-child{grid-column:2}
+@media (max-width:720px){.w-index .wi-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}.w-index .wi-top{grid-template-columns:1fr}.w-index .wi-top .s-label:last-child{display:none}}
+
+
+
 .wi-client{transition:transform .5s var(--ease-out)}
 @media (max-width:720px){
   .wi-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}
@@ -529,7 +534,7 @@ a[href="#top"]:hover>.ar{transform:translateY(-3px)}
         <span class="hl l2"><span class="hl-in">without boundaries.</span></span>
       </h1>
       <div class="hero-row">
-        <div class="hr-meta"><span>Baghdad, Iraq</span><span>Working across Iraq and the region</span><span class="hr-scroll">Scroll <i aria-hidden="true"></i></span></div>
+        <div class="hr-meta"><span>Baghdad – Cairo – Helsinki</span><span class="hr-scroll">Scroll <i aria-hidden="true"></i></span></div>
         <div class="hr-cta"><a class="btn mag" href="#services">Start a brief <i aria-hidden="true"><svg class="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></i></a></div>
       </div>
     </div>
@@ -558,27 +563,23 @@ a[href="#top"]:hover>.ar{transform:translateY(-3px)}
   </section>
 </div>
 
-<section class="work t-dark" id="work" data-theme="dark" style="--n:5" aria-label="Selected work">
-  <div class="st-wrap" id="stWrap">
-    <div class="stage" id="stage">
-      <div class="st-behind wrap"><span>Selected work</span><span>2026</span></div>
-      <div class="frame" id="frame" data-cursor="Open">
-        <div id="slides"></div>
-        <div class="f-ui">
-          <div class="f-bottom wrap">
-            <div class="f-row">
-              <button class="st-title" id="stTitle" type="button" aria-label="Open project"><span class="st-title-in" id="stTitleIn"></span></button>
-              <div class="st-count tnum"><span><span class="st-num"><span class="st-num-in" id="stNum"></span></span> / 05</span><span>Open <svg class="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></span></div>
-            </div>
-            <div class="st-bar"><i id="stBar"></i></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+<section class="work t-dark" id="work" data-theme="dark" aria-labelledby="wkTitle">
   <div class="w-index wrap">
-    <div class="wi-top"><span class="s-label">Index</span><span class="s-label">Hover to preview, click to open</span></div>
-    <div class="wi-list" id="wiList"></div>
+    <div class="s-head">
+      <span class="s-label" style="color:var(--snow-mute)">Work</span>
+      <h2 class="h-sec" id="wkTitle">Clients and what we do for them.</h2>
+    </div>
+    <div class="wi-top"><span class="s-label">Client</span><span class="s-label">What we do</span></div>
+    <ul class="wi-list">
+      <li class="wi-row"><span class="wi-client">Modon Express</span><span class="wi-title">Social media production</span><span class="wi-year tnum">2026</span></li>
+      <li class="wi-row"><span class="wi-client">Bab Alagha</span><span class="wi-title">Full marketing</span><span class="wi-year tnum">2026</span></li>
+      <li class="wi-row"><span class="wi-client">Vantom</span><span class="wi-title">Editorial production and social media</span><span class="wi-year tnum">2026</span></li>
+      <li class="wi-row"><span class="wi-client">Spinneys</span><span class="wi-title">Social media, copywriting and marketing</span><span class="wi-year tnum">2026</span></li>
+      <li class="wi-row"><span class="wi-client">Éclat</span><span class="wi-title">Partner</span><span class="wi-year tnum">2026</span></li>
+      <li class="wi-row"><span class="wi-client">Vivian Skincare</span><span class="wi-title">Partner, UGC campaign with 400 creator videos</span><span class="wi-year tnum">2026</span></li>
+      <li class="wi-row"><span class="wi-client">Baghdad Boulevard</span><span class="wi-title">Event management</span><span class="wi-year tnum">2026</span></li>
+      <li class="wi-row"><span class="wi-client">VANILLY<sup class="reg">®</sup></span><span class="wi-title">Customer experience design</span><span class="wi-year tnum">2026</span></li>
+    </ul>
   </div>
 </section>
 
@@ -586,7 +587,7 @@ a[href="#top"]:hover>.ar{transform:translateY(-3px)}
   <div class="wrap">
     <div class="s-head">
       <span class="s-label">Clientele</span>
-      <h2 class="h-sec" id="clTitle">Brands that trust the house. <span class="faint">More on the way.</span></h2>
+      <h2 class="h-sec" id="clTitle">We picked up these.</h2>
     </div>
     <ul class="cl-grid" id="clGrid">
       <li class="cl"><img class="cl-logo" src="logos/vanilly.webp" alt="VANILLY" style="--h:66px" loading="lazy"></li>
@@ -599,6 +600,7 @@ a[href="#top"]:hover>.ar{transform:translateY(-3px)}
       <li class="cl"><img class="cl-logo" src="logos/vantom.webp" alt="Vantom" style="--h:26px" loading="lazy"></li>
       <li class="cl"><img class="cl-logo" src="logos/vivian-skincare.webp" alt="Vivian Skincare" style="--h:44px" loading="lazy"></li>
       <li class="cl"><img class="cl-logo" src="logos/b-monogram.webp" alt="B" style="--h:70px" loading="lazy"></li>
+      <li class="cl cl-more"><span class="cl-name">And many more brands.</span></li>
       <li class="cl cl-you" data-t="you"><a href="#services" class="cl-name">Your brand <svg class="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5"/></svg></a><span class="cl-tag">Start a brief</span></li>
     </ul>
   </div>
@@ -652,7 +654,7 @@ a[href="#top"]:hover>.ar{transform:translateY(-3px)}
     </div>
     <div class="f-cols">
       <div class="f-logo"><svg class="logo" viewBox="0 0 253.0 232.2" role="img" aria-label="Metrik Studios"><use href="#msLogo"/></svg></div>
-      <div><span class="s-label" style="color:var(--snow-mute)">Studio</span><p>Baghdad, Iraq</p></div>
+      <div><span class="s-label" style="color:var(--snow-mute)">Studio</span><p>Baghdad – Cairo – Helsinki</p></div>
       <div><span class="s-label" style="color:var(--snow-mute)">Social</span>
         <ul>
           <li><a href="https://www.instagram.com/metrikstudios/" target="_blank" rel="noopener">Instagram <svg class="ar" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></li>
@@ -695,7 +697,7 @@ a[href="#top"]:hover>.ar{transform:translateY(-3px)}
   </div>
 </div>
 
-<div class="wi-prev" id="wiPrev" aria-hidden="true"></div>
+
 <div class="cursor" id="cursor" aria-hidden="true"><div><span id="cursorLabel">Open</span></div></div>
 
 <script>
@@ -876,39 +878,6 @@ void main(){
   const vRows = $$('.v'), vBand = $('#vband');
   let vActive = 0;
   const placeBand = () => { const r = vRows[vActive]; vBand.style.transform = `translateY(${r.offsetTop}px)`; vBand.style.height = r.offsetHeight + 'px'; };
-
-  /* ---------------- Work stage ---------------- */
-  const N = PROJECTS.length;
-  const stWrap = $('#stWrap'), frame = $('#frame'), slidesEl = $('#slides');
-  slidesEl.innerHTML = PROJECTS.map((p, i) => `<article class="slide" style="--k:${i + 1}" aria-label="${esc(p.client)}">${coverHTML(p)}</article>`).join('');
-  const slides = $$('.slide', slidesEl);
-  const stTitleIn = $('#stTitleIn'), stNum = $('#stNum'), stBar = $('#stBar');
-  stTitleIn.innerHTML = PROJECTS.map(p => `<span><b>${esc(p.client)}</b><i>&nbsp;&nbsp;${esc(p.title.replace(/\.$/, ''))}</i></span>`).join('');
-  stNum.innerHTML = PROJECTS.map((_, i) => `<em>${pad(i + 1)}</em>`).join('');
-  let cur = -1;
-  function setSlide(i) {
-    if (i === cur) return;
-    cur = i;
-    slides.forEach((s, k) => { s.classList.toggle('shown', k <= i); s.classList.toggle('current', k === i); s.setAttribute('aria-hidden', String(k !== i)); });
-    stTitleIn.style.transform = `translateY(${-i * 1.45}em)`;
-    stNum.style.transform = `translateY(${-i * 1.45}em)`;
-    $('#stTitle').setAttribute('aria-label', `Open project: ${PROJECTS[i].client}`);
-  }
-  setSlide(0);
-  frame.addEventListener('click', () => openCase(cur));
-
-  /* Index list + hover preview */
-  const wiList = $('#wiList'), wiPrev = $('#wiPrev');
-  wiList.innerHTML = PROJECTS.map((p, i) => `<button class="wi-row" type="button" data-i="${i}"><span class="wi-client">${esc(p.client)}</span><span class="wi-title">${esc(p.title)}</span><span class="wi-sector">${esc(p.sector)}</span><span class="wi-year tnum">${p.year}</span></button>`).join('');
-  wiPrev.innerHTML = PROJECTS.map(p => coverHTML(p)).join('');
-  const prevCovers = $$('.cover', wiPrev);
-  let px = -500, py = -500, ptx = -500, pty = -500;
-  wiList.addEventListener('click', e => { const r = e.target.closest('.wi-row'); if (r) openCase(+r.dataset.i); });
-  if (fine) {
-    $$('.wi-row', wiList).forEach(r => r.addEventListener('pointerenter', () => { prevCovers.forEach((c, k) => c.classList.toggle('on', k === +r.dataset.i)); wiPrev.classList.add('on'); }));
-    wiList.addEventListener('pointerleave', () => wiPrev.classList.remove('on'));
-    wiList.addEventListener('pointermove', e => { ptx = e.clientX; pty = e.clientY; if (px < -400) { px = ptx; py = pty; } });
-  }
 
   /* ---------------- Services / brief builder ---------------- */
   const svList = $('#svList'), brText = $('#brText'), brName = $('#brName'), brGoals = $('#brGoals');
@@ -1118,21 +1087,6 @@ void main(){
       placeBand();
     }
 
-    // Work: frame grows to full bleed, then projects change
-    const wr = stWrap.getBoundingClientRect();
-    if (wr.top < vh && wr.bottom > 0) {
-      const e = ez(clamp(1 - wr.top / vh));
-      const [t0, r0, b0, l0] = isPhone() ? [24, 4, 20, 4] : [22, 20, 14, 20];
-      const k = 1 - e;
-      frame.style.clipPath = `inset(${(t0 * k).toFixed(2)}% ${(r0 * k).toFixed(2)}% ${(b0 * k).toFixed(2)}% ${(l0 * k).toFixed(2)}%)`;
-      const p = clamp(-wr.top / (wr.height - vh));
-      setSlide(Math.min(N - 1, Math.floor(p * N * .9999)));
-      stBar.style.transform = `scaleX(${p.toFixed(4)})`;
-    }
-    if (fine && wiPrev.classList.contains('on')) {
-      px = lerp(px, ptx, .14); py = lerp(py, pty, .14);
-      wiPrev.style.transform = `translate3d(${(px + 28).toFixed(1)}px,${(py - wiPrev.offsetHeight / 2).toFixed(1)}px,0)`;
-    }
 
     // Cursor
     if (fine) { cx = lerp(cx, mx, .2); cy = lerp(cy, my, .2); cursor.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`; }
